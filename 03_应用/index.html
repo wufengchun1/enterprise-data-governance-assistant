@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业数据资产目录与质量巡检看板 · 202364064 沈思彤</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei","SimHei",sans-serif;background:#f3f6fa;color:#1f2937}
+.wrap{max-width:1360px;margin:0 auto;padding:22px}
+header{background:linear-gradient(135deg,#0f2740,#16324f);color:#fff;border-radius:12px;padding:22px 28px;margin-bottom:18px}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#9db8d6;font-size:13px}
+.badge{display:inline-block;background:#1e4f8a;color:#cfe4ff;border-radius:4px;padding:2px 8px;font-size:12px;margin-top:10px}
+.card{background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.kpi b{display:block;font-size:24px;color:#16324f}.kpi span{font-size:12px;color:#6b7280}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input,select,button{font-family:inherit;font-size:13px;padding:7px 10px;border:1px solid #d1d5db;border-radius:6px}
+input{min-width:280px}button{background:#2f6fed;color:#fff;border:none;cursor:pointer}
+button.ghost{background:#fff;color:#374151;border:1px solid #d1d5db}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eef1f5;padding:8px 10px;text-align:left}th{background:#f8fafc;color:#475569}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;background:#eef2ff;color:#4338ca}
+</style></head><body><div class="wrap">
+<header><h1>企业数据资产目录与质量巡检看板</h1><p>202364064 沈思彤 · 2023级大数据管理与应用2班 · 离线单文件看板，数据来自 02_分析/中间结果/</p><span class="badge">v1 质量分 94.60 · 检出率 100%</span></header>
+<div class="kpis" id="kpis"></div>
+<div class="card">
+ <h3>资产目录 / 质量规则检索</h3>
+ <div class="ctrl">
+  <input id="q" placeholder="输入字段、规则名、关键词检索…">
+  <select id="dim"><option value="">全部维度</option></select>
+  <button onclick="render()">检索</button>
+  <button class="ghost" onclick="document.getElementById('q').value='';document.getElementById('dim').value='';render()">重置</button>
+ </div>
+ <table><thead><tr><th>规则编号</th><th>质量维度</th><th>规则名称</th><th>严重级别</th><th>命中数</th></tr></thead><tbody id="tb"></tbody></table>
+</div></div>
+<script src="data.js"></script>
+<script>
+const D=DASH_DATA;
+document.getElementById('kpis').innerHTML=[
+ ['三表行数','28,897','商品400/客户2500/订单25997'],
+ ['质量规则',D.meta.rules,'覆盖六个维度'],
+ ['v1质量分',D.meta.score,'加权总分'],
+ ['检出率',D.meta.detect,'误报0']
+].map(x=>`<div class="kpi"><b>${x[1]}</b><span>${x[0]}</span><em style="font-style:normal;font-size:11px;color:#2f6fed;display:block;margin-top:4px">${x[2]}</em></div>`).join('');
+const dims=[...new Set(D.rules.map(r=>r['质量维度']))];
+document.getElementById('dim').innerHTML+=''+dims.map(d=>`<option>${d}</option>`).join('');
+function render(){
+ const q=(document.getElementById('q').value||'').trim();
+ const dim=document.getElementById('dim').value;
+ const rows=D.rules.filter(r=>(!dim||r['质量维度']===dim)&&(!q||JSON.stringify(r).includes(q)));
+ document.getElementById('tb').innerHTML=rows.map(r=>`<tr><td><span class="tag">${r['规则编号']}</span></td><td>${r['质量维度']}</td><td>${r['规则名称']}</td><td>${r['严重级别']}</td><td>${r['命中记录数']}</td></tr>`).join('')||'<tr><td colspan="5" style="color:#9ca3af">无匹配结果</td></tr>';
+}
+render();
+</script></body></html>

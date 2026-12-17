@@ -1,0 +1,2 @@
+﻿CSV行号,order_id,line_no,order_date,pay_amount,删除原因
+—,见 02_分析/中间结果/S2_机器巡检结果.csv R3,—,—,—,组合键重复，保留首条

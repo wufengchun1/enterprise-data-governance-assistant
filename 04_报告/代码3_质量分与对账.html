@@ -1,0 +1,14 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;width:1000px;height:560px;background:#0d1b2a;color:#d6e4f0;font-family:"Consolas","Courier New",monospace;overflow:hidden}.bar{background:#13293d;padding:11px 18px 9px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}.bar .t{font-weight:bold;color:#b9d4ef}.bar .cap{display:block;margin-top:4px;color:#6f96bd;font-size:11px;font-weight:normal}.who{float:right;color:#ffd479;font-weight:bold;font-size:13px}pre{font-size:12px;line-height:1.5;margin:14px 20px;color:#dbe7f3}</style></head><body><div class="bar"><span class="t">代码3_质量分与对账</span> <span class="who">202364064 沈思彤</span><span class="cap">0-100质量分、±10pp权重敏感性、机器对人工台账逐条对账</span></div><pre># 0-100 质量分：维度得分=100×(1-命中/行数)，加权求和
+dim_w = {'完整性':0.20,'唯一性':0.15,'有效性':0.20,
+         '一致性':0.20,'参照完整性':0.15,'及时性':0.10}
+dim_score = {d: round(100*(1-hits[d]/N), 2) for d in dim_w}
+total = round(sum(dim_w[d]*dim_score[d] for d in dim_w), 2)  # 94.60
+
+# 对账：机器 vs 人工台账（样本 40 行）
+hit = led_problem &amp; mach_keys          # 13 行一致命中
+miss = led_problem - mach_keys         # 0 行漏报
+false_pos = (sample_keys-led_problem) &amp; mach_keys  # 0 行误报
+detect = round(len(hit)/len(led_problem)*100, 1)  # 100.0%
+
+# 敏感性：单维权重 ±10pp，其余按比例缩放使总和=1
+w2[d] = w[d]+delta; others_scale = (1-w2[d])/sum(w.values() 不含d)</pre></body></html>

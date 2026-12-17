@@ -1,0 +1,13 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;width:1000px;height:560px;background:#0d1b2a;color:#d6e4f0;font-family:"Consolas","Courier New",monospace;overflow:hidden}.bar{background:#13293d;padding:11px 18px 9px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}.bar .t{font-weight:bold;color:#b9d4ef}.bar .cap{display:block;margin-top:4px;color:#6f96bd;font-size:11px;font-weight:normal}.who{float:right;color:#ffd479;font-weight:bold;font-size:13px}pre{font-size:12px;line-height:1.5;margin:14px 20px;color:#dbe7f3}</style></head><body><div class="bar"><span class="t">代码2_质量规则巡检</span> <span class="who">202364064 沈思彤</span><span class="cap">R1-R10 十条规则覆盖六维度，命中记录写入明细并保留 order_id</span></div><pre># R1-R10 十条规则，覆盖六个质量维度，命中写入明细
+CHANNEL_OK = {'线上','线下','小程序','电商'}
+for i, r in orders.iterrows():
+    key = f"{r['order_id']}|{r['line_no']}"
+    if r['customer_id'] == '': emit('R1', key, '客户编号空值')
+    if r['cost_amount'] == '': emit('R2', key, '成本金额空值')
+    if (r['order_id'], r['line_no']) in seen: emit('R3', key, '组合键重复')
+    if float(r['quantity']) &lt;= 0: emit('R4', key, '数量非正')
+    if not (0 &lt;= float(r['discount_rate']) &lt;= 1): emit('R5', key, '折扣越界')
+    expect = round(unit*qty*(1-disc), 2)
+    if abs(pay - expect) &gt; 0.01: emit('R6', key, f'金额差{abs(pay-expect):.2f}')
+    if r['customer_id'] not in cust_ids: emit('R7', key, '客户孤儿外键')
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', r['order_date']): emit('R10', key, '日期非标')</pre></body></html>

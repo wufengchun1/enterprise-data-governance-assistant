@@ -1,0 +1,17 @@
+file '分镜01.png'
+duration 26
+file '分镜02.png'
+duration 26
+file '分镜03.png'
+duration 26
+file '分镜04.png'
+duration 28
+file '分镜05.png'
+duration 28
+file '分镜06.png'
+duration 28
+file '分镜07.png'
+duration 26
+file '分镜08.png'
+duration 24
+file '分镜08.png'

@@ -1,0 +1,4 @@
+﻿子表,父表,关联键,基数,说明
+orders,customers_v2,customer_id,多对一,订单行→客户，可能有孤儿/空值
+orders,products,product_id,多对一,订单行→商品，P9999为孤儿
+refunds,orders,order_id+line_no,多对一,退款流水→订单行，存在无法关联记录

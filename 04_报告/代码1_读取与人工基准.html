@@ -1,0 +1,15 @@
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;width:1000px;height:560px;background:#0d1b2a;color:#d6e4f0;font-family:"Consolas","Courier New",monospace;overflow:hidden}.bar{background:#13293d;padding:11px 18px 9px;border-bottom:1px solid #1e3a54;color:#8ab4e0;font-size:13px}.bar .t{font-weight:bold;color:#b9d4ef}.bar .cap{display:block;margin-top:4px;color:#6f96bd;font-size:11px;font-weight:normal}.who{float:right;color:#ffd479;font-weight:bold;font-size:13px}pre{font-size:12px;line-height:1.5;margin:14px 20px;color:#dbe7f3}</style></head><body><div class="bar"><span class="t">代码1_读取与人工基准</span> <span class="who">202364064 沈思彤</span><span class="cap">读取三张表并按种子20261015抽40行，逐行判断六类问题</span></div><pre># 读取三张表（dtype=str 保留原始行号），按种子抽 40 行人工基准
+orders   = pd.read_csv('90_原始数据/orders.csv',   dtype=str, keep_default_na=False)
+customers= pd.read_csv('90_原始数据/customers.csv',dtype=str, keep_default_na=False)
+products = pd.read_csv('90_原始数据/products.csv', dtype=str, keep_default_na=False)
+
+sample = orders.sample(n=40, random_state=20261015)
+# 逐行判断六类问题：空值/重复/孤儿外键/格式/金额/时间
+for idx, row in sample.iterrows():
+    issues = []
+    if row['customer_id'] == '' or row['cost_amount'] == '':
+        issues.append('空值')
+    if (row['order_id'], row['line_no']) in dup_keys:
+        issues.append('重复')
+    if row['customer_id'] not in cust_ids or row['product_id'] not in prod_ids:
+        issues.append('孤儿外键')</pre></body></html>

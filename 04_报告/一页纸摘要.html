@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page{size:A4;margin:1.4cm}
+*{box-sizing:border-box}body{font-family:"Microsoft YaHei","SimSun",sans-serif;color:#111;margin:0;font-size:9.5pt;line-height:1.45}
+h1{font-size:17pt;margin:0 0 2pt;color:#16324f}
+.sub{color:#6b7280;font-size:8pt;margin-bottom:9pt}
+h2{font-size:10.5pt;margin:9pt 0 4pt;color:#16324f;border-left:3px solid #2f6fed;padding-left:6pt}
+.cards{display:flex;gap:8pt;margin:8pt 0}
+.card{flex:1;background:#f3f7fd;border-radius:5pt;padding:7pt 8pt;text-align:center}
+.card b{font-size:15pt;color:#2f6fed;display:block}.card span{font-size:7.5pt;color:#6b7280}
+table{width:100%;border-collapse:collapse;font-size:8pt;margin:4pt 0}
+th,td{border:1px solid #d1d5db;padding:3pt 5pt;text-align:left}th{background:#f3f4f6}
+ul{margin:3pt 0 3pt 15pt;padding:0}li{margin:2pt 0}
+.foot{margin-top:8pt;font-size:7.5pt;color:#9ca3af;border-top:1px solid #e5e7eb;padding-top:4pt}
+.tag{display:inline-block;background:#fff2e6;color:#b45309;border-radius:3pt;padding:0 4pt;font-size:7.5pt}
+</style></head><body>
+<h1>企业数据资产目录与质量巡检 · 决策摘要</h1>
+<div class="sub">202364064 沈思彤 · 2023级大数据管理与应用2班 · 数据来源：题目A材料包（商品400 + 客户2500 + 订单25997）</div>
+<div class="cards">
+<div class="card"><b>94.60</b><span>v1 总体质量分</span></div>
+<div class="card"><b>100% / 0</b><span>检出率 / 误报数</span></div>
+<div class="card"><b>13 / 40</b><span>人工台账命中样本</span></div>
+<div class="card"><b>7→4</b><span>渠道写法归一</span></div>
+</div>
+<h2>问题</h2>
+三张业务表来自不同系统、格式混乱，业务方声称"渠道就三种、日期统一、成本不空、一单一行、客户编号基本对得上"。需用数据逐条核验，并量化数据质量、给出整改优先级。
+<h2>方法</h2>
+按种子20261015抽40行做人工基准（六类问题）；设计10条规则覆盖完整性/唯一性/有效性/一致性/参照完整性/及时性六维度；机器巡检与人工台账逐条对账；0-100质量分+±10pp权重敏感性；第三步响应变更单验证结论稳定性。
+<h2>关键发现</h2>
+<ul>
+<li>沟通记录至少5处说法被数据反证：渠道实为7种写法、日期4种以上格式、成本空值1327行、一单可多行且500行真重复、客户编号空值1020行并出现C99999孤儿。</li>
+<li>10条规则机器巡检与人工台账一致命中13行、漏报0、误报0，检出率100%（初版84.6%，补R10达100%）。</li>
+<li>v1 质量分94.60，完整性与一致性为短板；权重±10pp总分落在94.15-95.06，结论稳健。</li>
+<li>第三步：渠道映射1587行归一（7→4），R9归零但属口径统一非质量改善；退款无法关联15行、超实付10行；客户表新增字段 prefer_channel 空值898行。</li>
+</ul>
+<h2>建议</h2>
+<table><tr><th>优先级</th><th>建议</th><th>预期影响</th></tr>
+<tr><td>高</td><td>统一渠道命名并按 channel_map 回填历史</td><td>1587行归一，报表分类可直接使用（约1人日）</td></tr>
+<tr><td>高</td><td>为成本/客户编号建必填约束，回溯补录孤儿外键</td><td>完整性与参照完整性分别提升约5/3分（约3人日）</td></tr>
+<tr><td>中</td><td>日期统一YYYY-MM-DD、真重复去重、未来日期单列核查</td><td>消除500重复与190未来日期（约2人日）</td></tr></table>
+<h2>限制 <span class="tag">结论不作超数据推断</span></h2>
+<div>字段含义基于样本与背景推断，未经业务方书面确认的已标"待确认"；权重带主观性已做敏感性；数据为一次性脱敏快照，不代表源系统实时约束；整改收益为按命中数代回模型的估算。</div>
+<div class="foot">全部数字可由 02_分析/计算脚本/quality_inspect.py 从原始数据重跑复现 · 看板：03_应用/index.html · 完整报告见分析报告.pdf</div>
+</body></html>
